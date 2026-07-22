@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fib-features-ml"
+version = "0.1.0"
+description = "Do Fibonacci / market-structure features carry out-of-sample predictive power? An honest test with triple-barrier labels, purged walk-forward, and out-of-sample MDA importance."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "rasdg05" }]
+keywords = ["quant", "fibonacci", "feature-engineering", "gradient-boosting",
+            "mda", "shap", "triple-barrier", "purged-cross-validation", "ict", "smc"]
+dependencies = ["numpy>=1.23", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+lgbm = ["lightgbm>=4.0"]
+shap = ["shap>=0.44"]
+dev = ["pytest>=7", "lightgbm>=4.0"]
+
+[project.urls]
+Homepage = "https://github.com/rasdg05/fib-features-ml"
+
+[tool.setuptools.packages.find]
+include = ["fibfeatures*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
